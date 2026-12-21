@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: opsflow-ai-darsha
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile.render
+    healthCheckPath: /health/ready
+    autoDeployTrigger: off
+    envVars:
+      - key: DATABASE_URL
+        sync: false
