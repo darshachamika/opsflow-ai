@@ -45,10 +45,16 @@ function setupAccount(){
   }
   function route(){
     const page=location.hash.slice(1)||"welcome";
-    if(page==="dashboard"){refresh().catch(()=>location.hash="login");return}
+    if(el("modal").open)el("modal").close();
+    if(page==="dashboard"){
+      demo=false;view=view==="team"&&fields.invite.checked?"team":view;
+      refresh().catch(err=>{location.hash="login";setTimeout(()=>message(err.message),100)});return
+    }
     if(page==="demo"){el("explore").click();return}
-    demo=false;epoch++;state=null;el("desk").hidden=true;el("access").hidden=false;
+    if(state&&!demo)el("resume").hidden=false;
+    view="home";demo=false;epoch++;state=null;el("desk").hidden=true;el("access").hidden=false;
     document.body.classList.remove("inside","collapsed");
+    form.reset();fields.password.type="password";
     el("landing").hidden=["login","signup"].includes(page);
     el("account").hidden=!el("landing").hidden;
     signup=page==="signup";stage=0;show();message("");
