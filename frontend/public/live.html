@@ -1,7 +1,7 @@
 <!doctype html><html lang="en" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpsFlow AI · Company operations</title>
 <link rel="stylesheet" href="/orbit.css?v=1"></head><body>
 <div id="intro" aria-hidden="true"><canvas></canvas><strong><i class="mark"></i>OpsFlow <em>AI</em></strong></div>
-<header><a href="#welcome" class="brand"><i class="mark"></i>OpsFlow <em>AI</em></a><div id="links"><a href="#features">Features</a><a href="#steps">How it works</a><a href="#faq">FAQ</a></div>
+<header><a href="#welcome" class="brand"><i class="mark"></i>OpsFlow <em>AI</em></a><a id="resume" href="#dashboard" hidden>Return to workspace</a><div id="links"><a href="#features">Features</a><a href="#steps">How it works</a><a href="#faq">FAQ</a></div>
 <button id="theme">Light mode</button><button id="signin">Log in</button><button class="primary" id="start">Get started ↗</button></header>
 <div id="message" role="status"></div>
 <main><section id="access">
@@ -32,7 +32,7 @@
 <label><span id="loginLabel">Email or username</span><input name="username" autocomplete="username" maxlength="80" required></label>
 <label>Password<input type="password" autocomplete="current-password" name="password" minlength="15" maxlength="256" required></label>
 <small>15–256 characters</small><div class="line"><label><input id="show" type="checkbox"> Show password</label><label><input name="remember" type="checkbox"> Remember me</label></div></fieldset>
-<fieldset id="company"><label>Company name<input name="company" maxlength="90" required></label><label>Industry<input name="industry" maxlength="60" required></label><label>Employees<select name="size"><option>1–10</option><option>11–50</option><option>51–250</option><option>251+</option></select></label></fieldset>
+<fieldset id="organization"><label>Company name<input name="company" maxlength="90" required></label><label>Industry<input name="industry" maxlength="60" required></label><label>Employees<select name="size"><option>1–10</option><option>11–50</option><option>51–250</option><option>251+</option></select></label></fieldset>
 <fieldset><label>Country<input name="country" value="Sri Lanka" required maxlength="60"></label><label>Currency<select><option>LKR · Sri Lankan rupees</option></select></label><label>Business contact<input name="contact" maxlength="100"></label></fieldset>
 <fieldset><label>Company logo · optional<input type="file" id="logo" accept="image/*"></label><p>Use a square image for the sidebar. You can change it in Settings.</p></fieldset>
 <fieldset><p>Create the company first. Then use Team to add your colleagues securely.</p><label><input type="checkbox" name="invite"> Open Team after registration</label></fieldset>
@@ -53,4 +53,4 @@
 <p id="hint"></p><input id="search" type="search" placeholder="Search records" aria-label="Search records"><div class="line"><select id="category" aria-label="Category"></select><button id="layout">Table view</button></div><div id="rows"></div>
 </div></div></section></main>
 <dialog id="modal"><form id="editor"><h2 id="title"></h2><div id="fields"></div><p id="problem" role="alert"></p><button class="primary">Save</button> <button type="button" id="cancel">Cancel</button></form></dialog>
-<script src="/practice.js"></script><script src="/insights.js"></script><script src="/live.js?v=30"></script></body></html>
+<script src="/account.js"></script><script src="/practice.js"></script><script src="/insights.js"></script><script src="/live.js?v=30"></script></body></html>
