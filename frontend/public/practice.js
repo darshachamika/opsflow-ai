@@ -13,11 +13,11 @@ function examples(){
   const photos=["1450101499163-c8848c66ca85","1496181133206-80ce9b88a853","1586528116311-ad8dd3c8310d","1504917595217-d4dc5ebe6122","1586528116311-ad8dd3c8310d"];
   for(let i=0;i<100;i++){
     const c=Math.floor(i%20/4);
-    const r=add("inventory",products[i%20]+(i>=20?" · "+["North","East","South","West"][Math.floor(i/20)-1]:""),{quantity:i%9===4?3:25+i%40,minimum:12+i%9,details:{sku:"LK-"+(1000+i),category:cats[c],price:i%20===4?185000:250+i*41,photo:"https://images.unsplash.com/photo-"+photos[c]+"?w=400&fit=crop&auto=format"}});
+    const r=add("inventory",products[i%20]+(i>=20?" · "+["North","East","South","West"][Math.floor(i/20)-1]:""),{quantity:i%9===4?1+i%4:25+i%40,minimum:12+i%9,details:{sku:"LK-"+(1000+i),category:cats[c],price:i%20===4?185000:250+i*41,photo:"https://images.unsplash.com/photo-"+photos[c]+"?w=400&fit=crop&auto=format"}});
     for(let j=0;j<24;j++)moves.push({stock:r.id,created:now-(j*15+(i*7+j*5)%14)*86400,delta:j%3===2?10+(i+j)%12:-(2+(i*7+j)%9)});
   }
   for(let i=0;i<60;i++){
-    const stock=rows[25+i],changed=now-Math.floor(i*5.95)*86400,status=["pending","approved","ordered","shipped","pending","rejected"][i]||"received";
+    const stock=rows[25+i],changed=now-(i<6?i:i<14?[1,3,7,11,13,18,23,26][i-6]:31+Math.floor((i-14)*7.3))*86400,status=["pending","approved","ordered","shipped","pending","rejected"][i]||"received";
     add("order","PO-"+(2401+i),{changed,status,quantity:4+i%10,stock_id:stock.id,unit_lkr:stock.details.price,details:{supplier:String(i%25+1),due:changed+(i%4-1)*86400}});
   }
   for(let i=0;i<30;i++)add("incident",["Label printer offline","Delayed shipment","Carton damaged","Count mismatch","Scanner fault"][i%5]+" · "+(101+i),{status:i<5?"open":"resolved",changed:now-i*327000});
