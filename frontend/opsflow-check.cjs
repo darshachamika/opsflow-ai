@@ -8,7 +8,7 @@ vm.runInNewContext(code.replace("setupAccount();","")+ `
 (async()=>{
   demo=true;practice=examples();el("period").value="365";await refresh();
   assert.equal(stock().length,100);assert.equal(state.team.length,15);assert.equal(state.moves.length,2400);
-  const f=figures();assert.equal(f.orders.length,60);assert.equal(f.received.length,54);
+  el("period").value="30";assert(figures().spend>0n);assert.equal(figures().received.length,8);el("period").value="365";const f=figures();assert.equal(f.orders.length,60);assert.equal(f.received.length,54);
   assert(f.forecast.every(x=>x.rate>0));
   for(view of ["home","analytics","assistant","forecast","reports","team","settings",...Object.keys(labels)]){
     if(labels[view])kind=view;
