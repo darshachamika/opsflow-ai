@@ -255,3 +255,26 @@ def notify(key: str, a=Depends(actor), q=Depends(db)):
     except Exception:
         raise HTTPException(502,"Delivery unconfirmed. Check workflow history first.")
     event(q,a,"Notification accepted",key)
+
+
+class Upload(BaseModel):
+    csv: str = Field(max_length=500000)
+
+
+@router.post("/import")
+def import_csv(upload: Upload, a=Depends(actor), q=Depends(db)):
+    import csv
+    import io
+    reader = csv.DictReader(io.StringIO(upload.csv.lstrip("\ufeff")), strict=True)
+    items = []
+    try:
+        if reader.fieldnames != ["name","quantity","minimum","note"]:
+            raise ValueError()
+        for row in reader:
+            if len(items)>=250 or None in row:
+                raise ValueError()
+            items.append(Item(kind="inventory", **row))
+    except (csv.Error, ValueError, TypeError):
+        raise HTTPException(400,"Invalid inventory CSV near line "+str(reader.line_num))
+    save(items,a,q)
+    return {"count":len(items)}
