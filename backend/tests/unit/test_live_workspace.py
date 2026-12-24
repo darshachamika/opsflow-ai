@@ -17,6 +17,7 @@ class WorkspaceTest(unittest.TestCase):
             with patch.dict("sys.modules", {"alembic": unittest.mock.Mock()}):
                 ddl = runpy.run_path(str(migration))["DDL"]
                 ddl += runpy.run_path(str(migration.with_name("ca6129b45ef0_receipts.py")))["DDL"]
+                ddl += runpy.run_path(str(migration.with_name("e02fdc9881ac_workspace.py")))["DDL"]
             with sqlite3.connect(path) as conn:
                 for statement in ddl:
                     conn.execute(statement)
@@ -76,3 +77,37 @@ class WorkspaceTest(unittest.TestCase):
             assert records["inventory"]["quantity"]==7
             assert records["order"]["unit_lkr"]==250
             assert records["order"]["reviewer"]=="buyer"
+
+            assert [m["delta"] for m in a.get("workspace").json()["moves"]]==[5,1]
+            assert b.get("workspace").json()["moves"]==[]
+            assert a.post("branding",json={}).status_code==403
+            assert a.post("records",json=[dict(request,name="Second")]).status_code==200
+            second=next(r for r in a.get("workspace").json()["rows"] if r["name"]=="Second")
+            a.post("logout")
+            a.post("login",json=dict(username="alpha",password="test-only-long-password"))
+            for version,action in enumerate(["approve","order","ship","receive"],1):
+                assert a.post(f"records/{second['id']}/{action}?version={version}").status_code==200
+            import os
+            operator=dict(username="staff@example.org",password="sample-staff-password")
+            assert a.post("members",json=dict(operator,role="operator")).status_code==200
+            a.post("logout")
+            assert a.post("login",json=operator).status_code==200
+            limited=a.get("workspace").json()
+            assert not limited["team"]
+            assert all(r["unit_lkr"] is None for r in limited["rows"])
+            assert a.post("branding",json={}).status_code==403
+            with patch.dict(os.environ,{"SMTP_HOST":"mock","SMTP_USER":"mock@example.org","SMTP_PASSWORD":"mock"}), patch("smtplib.SMTP_SSL") as mailer:
+                sender=mailer.return_value.__enter__.return_value.send_message
+                address=dict(username=operator["username"],purpose="reset")
+                a.post("mail",json=address)
+                assert not sender.called
+                for purpose in ("verify","reset"):
+                    address["purpose"]=purpose
+                    assert a.post("mail",json=address).status_code==200
+                    code=sender.call_args.args[0].get_content().strip().splitlines()[-1]
+                    payload=dict(address,code=code,password="a-new-test-password")
+                    assert a.post("redeem",json=payload).status_code==200
+                    assert a.post("redeem",json=payload).status_code==400
+                assert a.get("workspace").status_code==401
+                assert a.post("login",json=operator).status_code==401
+                assert a.post("login",json=dict(operator,password="a-new-test-password")).status_code==200

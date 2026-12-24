@@ -1,74 +1,56 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpsFlow AI · Company operations</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#eff4f5;color:#13313b;font:15px/1.55 system-ui}
-header,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#102e37;color:white;padding:18px 5%}header strong{font-size:22px;letter-spacing:-1px}header span{color:#80efd1}header a{margin-left:auto;color:white}main,#message{max-width:1200px;width:92%;margin:auto}main{padding:4vh 0}#message:not(:empty){background:#fff0cf;padding:12px;position:sticky;top:0;z-index:2}
-h1,h2,p{margin:0 0 12px}h1{letter-spacing:-1.4px;font-size:clamp(28px,4vw,46px)}p,small{color:#506975}
-article,form,.metric{background:white;border:1px solid #dbe5e7;border-radius:16px;padding:22px;margin:12px 0;overflow-wrap:anywhere}
-button,input,select,.upload{border:1px solid #cbdadc;border-radius:9px;background:white;color:inherit;padding:10px 14px;font:inherit;max-width:100%}
-button,.upload{cursor:pointer;font-weight:600}button:hover,.upload:hover{border-color:#07846e}
-.primary,[aria-pressed=true]{background:#086e60;color:white;border-color:transparent}
-input,select{display:block;width:100%;margin:5px 0 12px}nav{margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
-.metric{margin:0;text-align:left}.metric b{display:block;font-size:30px}.warn{background:#fff5da}
-#access{max-width:480px;margin:5vh auto}.line b{margin-right:auto}.tag{color:#096d60;background:#def7ee;border-radius:16px;padding:3px 12px}dialog{border:none;border-radius:16px;padding:0;width:min(94%,460px)}dialog form{margin:0}dialog::backdrop{background:#09222daa}#feed{padding:0;list-style:none}li{padding:10px 0;border-bottom:1px solid #e1eaeb}button:disabled{opacity:.6}
-[hidden]{display:none!important}
-:root{--ink:#142e36;--paper:#fff;--bg:#f2f6f6;--muted:#526a72;--edge:#dce6e7;--green:#087568}
-.dark{color-scheme:dark;--ink:#ecf7f6;--paper:#152e35;--bg:#0c2027;--muted:#afc6cc;--edge:#30494f;--green:#46d9ba}
-body{background:var(--bg);color:var(--ink);font-size:14px}
-article,form,.metric,button,input,select,.upload,dialog{background:var(--paper);border-color:var(--edge);color:var(--ink)}
-p,small,#feed{color:var(--muted)}li{border-color:var(--edge)}
-.primary,[aria-pressed=true]{background:#087568;color:white}
-header{padding:13px 4%}header strong{margin-right:auto}header button,.hero button{color:white;background:transparent;border-color:#527178}
-.hero{background:radial-gradient(circle at 88% 0,#15665e,transparent 48%),#102e37;color:white;border-radius:26px;padding:clamp(26px,5vw,68px);display:grid;grid-template-columns:1.35fr 1fr;gap:6%;align-items:center}
-.hero h1{font-size:clamp(39px,5vw,72px);letter-spacing:-.055em;line-height:1.05;margin:22px 0}
-.hero p{color:#d1e3e5;font-size:17px;max-width:480px;margin-bottom:26px}
-.hero strong,.hero em{color:#8ef3ce;font-style:normal}.hero .primary{background:#90f0cc;color:#103735}
-.preview{border:1px solid #ffffff38;background:#ffffff0b;border-radius:20px;padding:26px;animation:rise .65s ease-out}
-.preview div{padding:16px 0;border-top:1px solid #ffffff30}.preview b{float:right}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}}
-@media(prefers-reduced-motion:no-preference){.metric:hover{transform:translateY(-3px)}.metric,progress{transition:.25s}main{animation:rise .4s}}
-@media(prefers-reduced-motion:reduce){.preview{animation:none}}
-#access{max-width:none;margin:0}#auth{max-width:500px;margin:18px auto}
-#desk{display:grid;grid-template-columns:185px minmax(0,1fr);gap:24px}
-nav{align-self:start;position:sticky;top:14px;display:grid;gap:6px;margin:0}nav button{text-align:left}
-h1{font-size:34px}h2{font-size:19px}.metric b{color:var(--green)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.split article{min-width:0}
-progress{width:100%;accent-color:var(--green);height:13px}
-#chart button,#alerts button{display:block;width:100%;margin:6px 0;text-align:left}
-#chart button{border:0;padding:5px 0;font-weight:500}#chart button:hover{color:var(--green)}
-#rows article{padding:16px}.warn{border-left:5px solid #f3ad49}#message{color:#513907}
-#identity{overflow-wrap:anywhere}#feed{max-height:300px;overflow:auto}summary{cursor:pointer;font-weight:bold}
-#sampleNote{padding:10px;background:#fff0cf;color:#513907;border-radius:10px}
-@media(max-width:820px){#desk,.hero,.split{grid-template-columns:1fr;gap:12px}nav{position:static;display:flex}nav button,button,.upload{padding:9px}.grid{grid-template-columns:1fr 1fr}.metric,article{padding:13px}.hero{gap:24px}main{padding:15px 0}.line{gap:7px}.split article{margin:0}}
-</style></head>
-<body><header><strong>◈ OpsFlow <span>AI</span></strong><button id="theme">Dark mode</button></header>
+<!doctype html><html lang="en" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpsFlow AI · Company operations</title>
+<link rel="stylesheet" href="/orbit.css?v=1"></head><body>
+<div id="intro" aria-hidden="true"><canvas></canvas><strong><i class="mark"></i>OpsFlow <em>AI</em></strong></div>
+<header><a href="#welcome" class="brand"><i class="mark"></i>OpsFlow <em>AI</em></a><a id="resume" href="#dashboard" hidden>Return to workspace</a><div id="links"><a href="#features">Features</a><a href="#steps">How it works</a><a href="#faq">FAQ</a></div>
+<button id="theme">Light mode</button><button id="signin">Log in</button><button class="primary" id="start">Get started ↗</button></header>
 <div id="message" role="status"></div>
-<main>
-<section id="access">
-<div class="hero"><div><strong>OPERATIONS • SRI LANKA</strong>
-<h1>From low stock to <em>delivery.</em></h1>
-<p>Track supplies, compare stock with minimum levels and get purchases approved. Record each delivery once to update inventory.</p>
-<div class="line"><button class="primary" id="start">Get started →</button><button id="signin">Sign in</button><button id="explore">Explore demo</button></div></div>
-<div class="preview"><strong>EXAMPLE WORKFLOW</strong><h2>Office laptops</h2>
-<div>Stock on hand <b>3 of 8</b><progress value="3" max="8"></progress></div>
-<div>01 &nbsp; Request <b>5 laptops</b></div><div>02 &nbsp; Review <b>LKR 925,000</b></div><div>03 &nbsp; Receive <b>8 in stock ✓</b></div></div></div>
-<div class="grid"><article><h2>Inventory & suppliers</h2>Keep contacts and minimum stock levels together.</article><article><h2>Purchasing</h2>Separate requests, approvals and deliveries.</article><article><h2>Incidents</h2>Log disruptions and track resolutions.</article><article><h2>AI insights</h2>Review shortages and decide what to tackle first.</article></div>
-<form id="auth"><h2>Company workspace</h2><label id="company" hidden>Company<input name="company" maxlength="90"></label>
-<label>Username<input name="username" autocomplete="username" required pattern="[A-Za-z0-9_.@\-]{3,80}"></label>
-<label>Password · 15–256 characters<input type="password" autocomplete="current-password" name="password" minlength="15" maxlength="256" required></label>
-<button class="primary" id="enter">Sign in</button> <button type="button" id="toggle">Create company</button></form></section>
-<section id="desk" hidden><nav id="tabs"></nav><div>
-<p id="sampleNote" hidden>Practice workspace · Simulated data and approvals. Changes reset when you exit.</p><div class="line"><b id="identity"></b><button id="team">Add teammate</button><button id="refresh">Refresh</button><button id="logout">Sign out</button></div>
-<h1 id="pageTitle">Operations overview</h1>
+<main><section id="access">
+<div id="landing">
+<div class="hero"><div><small class="eyebrow">INVENTORY & PURCHASING</small>
+<h1>Know what’s low.<br><em>Know what’s next.</em></h1>
+<p>Track stock, approve purchases and spot shortages before they interrupt your team. All in one company workspace.</p>
+<div class="line"><button class="primary" id="create">Create your company →</button><button id="explore">Explore demo</button></div></div>
+<div class="preview"><div class="line"><b>Stock outlook</b><span class="tag">Example</span></div>
+<small>Office laptops · 2 issued per day</small><h2>6 days <small>until empty</small></h2>
+<svg viewBox="0 0 420 155" role="img" aria-label="Stock falls from 12 to zero over six days"><defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#b660ff" stop-opacity=".52"/><stop offset="1" stop-color="#a438ff" stop-opacity="0"/></linearGradient></defs>
+<path stroke="#ffffff24" d="M0 20H420 M0 68H420 M0 116H420"/><path fill="url(#shade)" d="M0 24H50V40H100V53H160V62H206V76L410 144H0Z"/>
+<path stroke="#c78aff" stroke-width="4" fill="none" d="M0 24H50V40H100V53H160V62H206V76"/><path stroke="#f0c0ff" stroke-width="3" stroke-dasharray="6 6" d="M206 76L410 144"/><circle cx="206" cy="76" r="6" fill="white"/></svg>
+<div class="line"><b>Last week</b> Today <b></b> In 6 days</div><div class="callout">✦ &nbsp; Request 14 units for one more week.</div></div></div>
+<section id="features"><small class="eyebrow">WHAT YOU CAN DO</small><h2>From shelf to delivery</h2><div class="cards">
+<article><img alt="Warehouse aisles" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&fit=crop&auto=format"><h3>Control inventory</h3>Scan a SKU, update quantities and check each product against its minimum.</article>
+<article><img alt="Team reviewing business plans" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&fit=crop&auto=format"><h3>Review purchases</h3>Compare suppliers, approve requests and track the order until delivery.</article>
+<article><img alt="Business analytics on a laptop" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&fit=crop&auto=format"><h3>Plan ahead</h3>See demand estimates, ask about spending and flag incidents for your team.</article></div></section>
+<section id="steps"><h2>How it works</h2><p>For retailers, distribution teams and office stores.</p><div class="line" id="walk"></div><article id="explanation"></article></section>
+<section id="faq"><h2>Common questions</h2>
+<details><summary>Will the demo change my company data?</summary>Demo records are temporary. Exit the demo to return to your own workspace.</details>
+<details><summary>Does approval send an order?</summary>No. Place the order with your supplier separately, then mark it ordered. Confirm receipt only when the goods arrive.</details>
+<details><summary>How are forecasts calculated?</summary>Stock estimates use your recorded inventory decreases. Future demand may differ. A new workspace needs movement history first.</details></section>
+<footer><h2>Get your team in sync.</h2><a href="#signup">Create a workspace →</a> · <a href="#login">Log in</a></footer></div>
+<div id="account" hidden><aside><small class="eyebrow">OPSFLOW AI</small><h2>One place for your team’s daily work.</h2><p>From a stock check to a signed-off delivery.</p></aside>
+<form id="auth"><h2 id="authTitle">Log in</h2><p id="stage"></p>
+<fieldset id="credentials"><label id="ownerLabel">Full name<input name="owner" maxlength="90" autocomplete="name"></label>
+<label><span id="loginLabel">Email or username</span><input name="username" autocomplete="username" maxlength="80" required></label>
+<label>Password<input type="password" autocomplete="current-password" name="password" minlength="15" maxlength="256" required></label>
+<small>15–256 characters</small><div class="line"><label><input id="show" type="checkbox"> Show password</label><label><input name="remember" type="checkbox"> Remember me</label></div></fieldset>
+<fieldset id="organization"><label>Company name<input name="company" maxlength="90" required></label><label>Industry<input name="industry" maxlength="60" required></label><label>Employees<select name="size"><option>1–10</option><option>11–50</option><option>51–250</option><option>251+</option></select></label></fieldset>
+<fieldset><label>Country<input name="country" value="Sri Lanka" required maxlength="60"></label><label>Currency<select><option>LKR · Sri Lankan rupees</option></select></label><label>Business contact<input name="contact" maxlength="100"></label></fieldset>
+<fieldset><label>Company logo · optional<input type="file" id="logo" accept="image/*"></label><p>Use a square image for the sidebar. You can change it in Settings.</p></fieldset>
+<fieldset><p>Create the company first. Then use Team to add your colleagues securely.</p><label><input type="checkbox" name="invite"> Open Team after registration</label></fieldset>
+<div class="line"><button type="button" id="back">Back</button><button class="primary" id="enter">Log in</button></div>
+<button type="button" id="toggle">Create a company</button><button type="button" id="forgot">Forgot password?</button></form></div></section>
+<section id="desk" hidden><aside id="rail"><a class="brand" href="#welcome"><i class="mark"></i>OpsFlow <em>AI</em></a><div id="companyName"></div><nav id="tabs"></nav></aside><div class="work">
+<div class="line tools"><button id="menu" aria-label="Toggle navigation">☰</button><input id="global" type="search" aria-label="Search workspace" placeholder="Find products, orders, suppliers…"><button id="quick" class="primary">+ Add</button><button id="bell">Alerts</button><button id="refresh">Refresh</button><button id="logout">Sign out</button></div><div id="hits" hidden></div>
+<p id="sampleNote" hidden>Practice workspace · Simulated data and approvals. Exit to discard changes.</p><div class="line"><b id="identity"></b><button id="team">Add teammate</button><select id="period" aria-label="Reporting period"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select></div><h1 id="pageTitle"></h1>
+<div id="extra" hidden></div>
 <details id="guide"><summary>How to use OpsFlow</summary><ol><li>Add suppliers and record inventory with minimum stock levels.</li><li>Use a shortage alert to request the missing units and enter a price in LKR.</li><li>Another manager or owner reviews the request. Arrange the purchase separately.</li><li>When the delivery arrives, select Receive to increase stock.</li><li>Log delivery issues under Incidents and resolve them when fixed.</li></ol></details>
 <div id="overview"><div class="grid" id="metrics"></div>
-<div class="split"><article><h2>Stock coverage</h2><p>On hand vs minimum · select an item to inspect it</p><div id="chart"></div></article>
+<div id="charts"></div><div class="split"><article><h2>Stock coverage</h2><p>On hand vs minimum · select an item to inspect it</p><div id="chart"></div></article>
 <article><h2>Purchase pipeline</h2><p id="cost"></p><div id="pipeline"></div></article></div>
 <div class="split"><article><h2>Notifications</h2><div id="alerts"></div></article>
 <article><h2>✦ AI assistant</h2><p id="priority"></p><button id="brief" class="primary">Generate brief</button><p id="advice"></p><small>Gemini uses aggregate counts when configured. Otherwise, local rules apply.</small></article></div>
 <article><h2>Recent activity</h2><ul id="feed"></ul></article></div>
 <div id="records"><div class="line"><b id="heading"></b><button id="add" class="primary"></button><button id="export">Export CSV</button><label class="upload" id="upload">Import CSV<input id="file" type="file" accept=".csv" style="display:none"></label></div>
-<p id="hint"></p><input id="search" type="search" placeholder="Search records" aria-label="Search records"><div id="rows"></div>
+<p id="hint"></p><input id="search" type="search" placeholder="Search records" aria-label="Search records"><div class="line"><select id="category" aria-label="Category"></select><button id="layout">Table view</button></div><div id="rows"></div>
 </div></div></section></main>
 <dialog id="modal"><form id="editor"><h2 id="title"></h2><div id="fields"></div><p id="problem" role="alert"></p><button class="primary">Save</button> <button type="button" id="cancel">Cancel</button></form></dialog>
-<script src="/live.js?v=24b"></script></body></html>
+<script src="/account.js"></script><script src="/practice.js"></script><script src="/insights.js"></script><script src="/live.js?v=30"></script></body></html>
