@@ -17,6 +17,7 @@ class WorkspaceTest(unittest.TestCase):
             with patch.dict("sys.modules", {"alembic": unittest.mock.Mock()}):
                 ddl = runpy.run_path(str(migration))["DDL"]
                 ddl += runpy.run_path(str(migration.with_name("ca6129b45ef0_receipts.py")))["DDL"]
+                ddl += runpy.run_path(str(migration.with_name("e02fdc9881ac_workspace.py")))["DDL"]
             with sqlite3.connect(path) as conn:
                 for statement in ddl:
                     conn.execute(statement)
@@ -76,3 +77,13 @@ class WorkspaceTest(unittest.TestCase):
             assert records["inventory"]["quantity"]==7
             assert records["order"]["unit_lkr"]==250
             assert records["order"]["reviewer"]=="buyer"
+
+            assert [m["delta"] for m in a.get("workspace").json()["moves"]]==[5,1]
+            assert b.get("workspace").json()["moves"]==[]
+            assert a.post("branding",json={}).status_code==403
+            assert a.post("records",json=[dict(request,name="Second")]).status_code==200
+            second=next(r for r in a.get("workspace").json()["rows"] if r["name"]=="Second")
+            a.post("logout")
+            a.post("login",json=dict(username="alpha",password="test-only-long-password"))
+            for version,action in enumerate(["approve","order","ship","receive"],1):
+                assert a.post(f"records/{second['id']}/{action}?version={version}").status_code==200
