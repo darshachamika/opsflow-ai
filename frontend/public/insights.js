@@ -10,9 +10,19 @@ function figures(){
   const forecast=stock().map(x=>{
     const usage=state.moves.filter(m=>m.stock===x.id&&m.delta<0&&m.created>=end-90*day);
     const span=Math.min(90,Math.ceil((end-Math.min(end,...usage.map(m=>m.created)))/day));
-    const rate=usage.length>=3&&span>=14?usage.reduce((s,m)=>s-m.delta,0)/span:0;
+    let rate=usage.length>=3&&span>=14?usage.reduce((s,m)=>s-m.delta,0)/span:0;
+    // Blend recent demand with a 12-week exponential moving average when history permits.
+    const smoothed=span>=84&&usage.length>=8;
+    if(smoothed){
+      const weeks=Array(12).fill(0);
+      for(const m of usage){
+        const age=Math.floor((end-m.created)/(7*day));
+        if(age>=0&&age<12)weeks[11-age]-=m.delta;
+      }
+      rate=weeks.reduce((level,n)=>.3*n+.7*level)/7;
+    }
     const pending=orders.filter(o=>o.stock_id===x.id&&!["received","rejected"].includes(o.status)).reduce((s,o)=>s+o.quantity,0);
-    return {x,rate,days:rate?Math.floor(x.quantity/rate):Infinity,need:Math.max(0,Math.ceil(rate*14)+x.minimum-x.quantity-pending)};
+    return {x,rate,smoothed,days:rate?Math.floor(x.quantity/rate):Infinity,need:Math.max(0,Math.ceil(rate*14)+x.minimum-x.quantity-pending)};
   }).sort((a,b)=>a.days-b.days);
   const suppliers=state.rows.filter(x=>x.kind==="supplier").map(x=>{
     const done=received.filter(o=>o.details?.supplier===x.id&&o.details.due);
@@ -71,7 +81,7 @@ function drawAnalytics(f){
   if(!known.length)node(d,"p","Record at least three decreases over 14 days for an item to see estimates.");
   else{
     plot(d,Array.from({length:8},(_,i)=>Math.ceil(i*daily)),Math.ceil(daily*7)+" units projected over 7 days",(n,i)=>"Day "+i+" · "+n+" cumulative units");
-    node(d,"small",known.length+" products with history · recent daily average");
+    node(d,"small",known.length+" products · recent average or smoothed weekly demand");
   }
   if(view!=="analytics")return;
   if(finance){
@@ -110,19 +120,26 @@ function auxiliary(f){
   const summary=f.days+" days · "+f.received.length+" deliveries · "+state.alerts.length+" low items · "+f.orders.filter(o=>o.status==="pending").length+" pending requests"+(financial?" · "+money(f.spend)+" estimated receipt value":"");
   if(view==="forecast"){
     const a=panel("Replenishment planning");
-    node(a,"p","Estimates use stock decreases as a proxy for demand over up to 90 days. Corrections can affect results. Suggested quantities cover 14 days plus your minimum, less outstanding requests.");
+    node(a,"p","Estimates use stock decreases as a proxy for demand over up to 90 days. After 84 days and eight decreases the estimate switches to exponential smoothing of weekly totals. Corrections can affect results. Suggested quantities cover 14 days plus your minimum, less outstanding requests.");
     if(financial)node(a,"p","Next 30 days · "+(f.received.length>=3?money(Math.round(Number(f.spend)*30/f.days))+" at the current receipt rate":"Need three or more receipts for a spending estimate."));
     const late=f.orders.filter(o=>o.details?.due&&o.details.due<f.end&&["approved","ordered","shipped"].includes(o.status));
     node(a,"p",late.length+" overdue · "+f.suppliers.filter(s=>s.n>=2&&s.onTime/s.n<.8).map(s=>s.x.name+" has under 80% on-time delivery").join(", "));
     for(const v of f.forecast){
       const row=node(box,"article","","line");node(row,"b",v.x.name);
-      node(row,"span",v.rate?v.rate.toFixed(2)+" / day · "+v.days+" days left"+(v.days>90?" · Overstock risk":""):"History needed · minimum rule");
+      node(row,"span",v.rate?v.rate.toFixed(2)+(v.smoothed?" / day (smoothed) · ":" / day · ")+v.days+" days left"+(v.days>90?" · Overstock risk":""):"History needed · minimum rule");
       if(v.need)button(row,"Request "+v.need,()=>{openList("order");edit(null,false,v.x,v.need)});
     }
   }
   if(view==="assistant"){
     const a=panel("Ask OpsFlow");
     node(a,"p","Local workspace search · ask about stockouts, purchase approvals, suppliers, reports or cost. Use Generate brief on Overview for optional Gemini analysis.");
+    const output=node(a,"p");
+    button(a,"Generate operational brief",async()=>{
+      output.textContent="Preparing…";
+      try{output.textContent=(await api("brief",{})).text}
+      catch(err){output.textContent=err.message}
+    });
+    node(a,"small","Only counts are sent to Gemini when configured.");
     const log=node(a,"div"),q=node(a,"input");q.placeholder="Which products could run out next week?";
     function answer(){
       const ask=q.value.trim();if(!ask)return;
