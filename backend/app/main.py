@@ -33,7 +33,7 @@ app.add_middleware(
     allow_origins=web_settings.cors_allowed_origins,
     allow_credentials=True,
     allow_methods=["GET", "POST"],
-    allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
+    allow_headers=["Authorization", "Content-Type", "Idempotency-Key", "X-Opsflow"],
 )
 
 app.include_router(impact_router, dependencies=[Depends(current_actor)])
@@ -80,3 +80,7 @@ from app.api.web_auth import router as web_auth_router
 app.include_router(web_auth_router)
 from app.api.workspace import router as workspace_router
 app.include_router(workspace_router, dependencies=[Depends(current_actor)])
+
+
+from app.api.live import router as live_router
+app.include_router(live_router)
