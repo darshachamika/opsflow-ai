@@ -11,21 +11,64 @@ button,.upload{cursor:pointer;font-weight:600}button:hover,.upload:hover{border-
 input,select{display:block;width:100%;margin:5px 0 12px}nav{margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
 .metric{margin:0;text-align:left}.metric b{display:block;font-size:30px}.warn{background:#fff5da}
 #access{max-width:480px;margin:5vh auto}.line b{margin-right:auto}.tag{color:#096d60;background:#def7ee;border-radius:16px;padding:3px 12px}dialog{border:none;border-radius:16px;padding:0;width:min(94%,460px)}dialog form{margin:0}dialog::backdrop{background:#09222daa}#feed{padding:0;list-style:none}li{padding:10px 0;border-bottom:1px solid #e1eaeb}button:disabled{opacity:.6}
+[hidden]{display:none!important}
+:root{--ink:#142e36;--paper:#fff;--bg:#f2f6f6;--muted:#526a72;--edge:#dce6e7;--green:#087568}
+.dark{color-scheme:dark;--ink:#ecf7f6;--paper:#152e35;--bg:#0c2027;--muted:#afc6cc;--edge:#30494f;--green:#46d9ba}
+body{background:var(--bg);color:var(--ink);font-size:14px}
+article,form,.metric,button,input,select,.upload,dialog{background:var(--paper);border-color:var(--edge);color:var(--ink)}
+p,small,#feed{color:var(--muted)}li{border-color:var(--edge)}
+.primary,[aria-pressed=true]{background:#087568;color:white}
+header{padding:13px 4%}header strong{margin-right:auto}header button,.hero button{color:white;background:transparent;border-color:#527178}
+.hero{background:radial-gradient(circle at 88% 0,#15665e,transparent 48%),#102e37;color:white;border-radius:26px;padding:clamp(26px,5vw,68px);display:grid;grid-template-columns:1.35fr 1fr;gap:6%;align-items:center}
+.hero h1{font-size:clamp(39px,5vw,72px);letter-spacing:-.055em;line-height:1.05;margin:22px 0}
+.hero p{color:#d1e3e5;font-size:17px;max-width:480px;margin-bottom:26px}
+.hero strong,.hero em{color:#8ef3ce;font-style:normal}.hero .primary{background:#90f0cc;color:#103735}
+.preview{border:1px solid #ffffff38;background:#ffffff0b;border-radius:20px;padding:26px;animation:rise .65s ease-out}
+.preview div{padding:16px 0;border-top:1px solid #ffffff30}.preview b{float:right}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:no-preference){.metric:hover{transform:translateY(-3px)}.metric,progress{transition:.25s}main{animation:rise .4s}}
+@media(prefers-reduced-motion:reduce){.preview{animation:none}}
+#access{max-width:none;margin:0}#auth{max-width:500px;margin:18px auto}
+#desk{display:grid;grid-template-columns:185px minmax(0,1fr);gap:24px}
+nav{align-self:start;position:sticky;top:14px;display:grid;gap:6px;margin:0}nav button{text-align:left}
+h1{font-size:34px}h2{font-size:19px}.metric b{color:var(--green)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.split article{min-width:0}
+progress{width:100%;accent-color:var(--green);height:13px}
+#chart button,#alerts button{display:block;width:100%;margin:6px 0;text-align:left}
+#chart button{border:0;padding:5px 0;font-weight:500}#chart button:hover{color:var(--green)}
+#rows article{padding:16px}.warn{border-left:5px solid #f3ad49}#message{color:#513907}
+#identity{overflow-wrap:anywhere}#feed{max-height:300px;overflow:auto}summary{cursor:pointer;font-weight:bold}
+#sampleNote{padding:10px;background:#fff0cf;color:#513907;border-radius:10px}
+@media(max-width:820px){#desk,.hero,.split{grid-template-columns:1fr;gap:12px}nav{position:static;display:flex}nav button,button,.upload{padding:9px}.grid{grid-template-columns:1fr 1fr}.metric,article{padding:13px}.hero{gap:24px}main{padding:15px 0}.line{gap:7px}.split article{margin:0}}
 </style></head>
-<body><header><strong>◈ OpsFlow <span>AI</span></strong><a href="/index.html">Legacy demo ↗</a></header>
+<body><header><strong>◈ OpsFlow <span>AI</span></strong><button id="theme">Dark mode</button></header>
 <div id="message" role="status"></div>
 <main>
-<section id="access"><small>COMPANY WORKSPACE</small><h1>Supply operations</h1>
-<p>Track stock, resolve disruptions and review purchase requests with your team.</p>
-<form id="auth"><label id="company" hidden>Company<input name="company" maxlength="90"></label>
+<section id="access">
+<div class="hero"><div><strong>OPERATIONS • SRI LANKA</strong>
+<h1>From low stock to <em>delivery.</em></h1>
+<p>Track supplies, compare stock with minimum levels and get purchases approved. Record each delivery once to update inventory.</p>
+<div class="line"><button class="primary" id="start">Get started →</button><button id="signin">Sign in</button><button id="explore">Explore demo</button></div></div>
+<div class="preview"><strong>EXAMPLE WORKFLOW</strong><h2>Office laptops</h2>
+<div>Stock on hand <b>3 of 8</b><progress value="3" max="8"></progress></div>
+<div>01 &nbsp; Request <b>5 laptops</b></div><div>02 &nbsp; Review <b>LKR 925,000</b></div><div>03 &nbsp; Receive <b>8 in stock ✓</b></div></div></div>
+<div class="grid"><article><h2>Inventory & suppliers</h2>Keep contacts and minimum stock levels together.</article><article><h2>Purchasing</h2>Separate requests, approvals and deliveries.</article><article><h2>Incidents</h2>Log disruptions and track resolutions.</article><article><h2>AI insights</h2>Review shortages and decide what to tackle first.</article></div>
+<form id="auth"><h2>Company workspace</h2><label id="company" hidden>Company<input name="company" maxlength="90"></label>
 <label>Username<input name="username" autocomplete="username" required pattern="[A-Za-z0-9_.@\-]{3,80}"></label>
 <label>Password · 15–256 characters<input type="password" autocomplete="current-password" name="password" minlength="15" maxlength="256" required></label>
 <button class="primary" id="enter">Sign in</button> <button type="button" id="toggle">Create company</button></form></section>
-<section id="desk" hidden><div class="line"><b id="identity"></b><button id="team">Add teammate</button><button id="refresh">Refresh</button><button id="logout">Sign out</button></div>
-<h1>Operations overview</h1><div class="grid" id="metrics"></div>
-<article><div class="line"><b>Stock exceptions</b><button id="brief">Generate brief</button></div><p id="alerts"></p><small>When configured, Gemini receives aggregate counts only.</small><div id="advice"></div></article>
-<nav id="tabs"></nav><div class="line"><b id="heading"></b><button id="add" class="primary"></button><button id="export">Export CSV</button><label class="upload" id="upload">Import CSV<input id="file" type="file" accept=".csv" style="display:none"></label></div>
+<section id="desk" hidden><nav id="tabs"></nav><div>
+<p id="sampleNote" hidden>Practice workspace · Simulated data and approvals. Changes reset when you exit.</p><div class="line"><b id="identity"></b><button id="team">Add teammate</button><button id="refresh">Refresh</button><button id="logout">Sign out</button></div>
+<h1 id="pageTitle">Operations overview</h1>
+<details id="guide"><summary>How to use OpsFlow</summary><ol><li>Add suppliers and record inventory with minimum stock levels.</li><li>Use a shortage alert to request the missing units and enter a price in LKR.</li><li>Another manager or owner reviews the request. Arrange the purchase separately.</li><li>When the delivery arrives, select Receive to increase stock.</li><li>Log delivery issues under Incidents and resolve them when fixed.</li></ol></details>
+<div id="overview"><div class="grid" id="metrics"></div>
+<div class="split"><article><h2>Stock coverage</h2><p>On hand vs minimum · select an item to inspect it</p><div id="chart"></div></article>
+<article><h2>Purchase pipeline</h2><p id="cost"></p><div id="pipeline"></div></article></div>
+<div class="split"><article><h2>Notifications</h2><div id="alerts"></div></article>
+<article><h2>✦ AI assistant</h2><p id="priority"></p><button id="brief" class="primary">Generate brief</button><p id="advice"></p><small>Gemini uses aggregate counts when configured. Otherwise, local rules apply.</small></article></div>
+<article><h2>Recent activity</h2><ul id="feed"></ul></article></div>
+<div id="records"><div class="line"><b id="heading"></b><button id="add" class="primary"></button><button id="export">Export CSV</button><label class="upload" id="upload">Import CSV<input id="file" type="file" accept=".csv" style="display:none"></label></div>
 <p id="hint"></p><input id="search" type="search" placeholder="Search records" aria-label="Search records"><div id="rows"></div>
-<article><h2>Recent activity</h2><ul id="feed"></ul></article></section></main>
+</div></div></section></main>
 <dialog id="modal"><form id="editor"><h2 id="title"></h2><div id="fields"></div><p id="problem" role="alert"></p><button class="primary">Save</button> <button type="button" id="cancel">Cancel</button></form></dialog>
-<script src="/live.js"></script></body></html>
+<script src="/live.js?v=24b"></script></body></html>

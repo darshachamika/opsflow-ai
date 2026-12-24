@@ -146,6 +146,8 @@ class Item(BaseModel):
     minimum: int = Field(default=0,ge=0,le=1000000000)
     id: str | None = None
     version: int = 0
+    stock_id: str | None = None
+    unit_lkr: int | None = Field(default=None, ge=0, le=1000000000)
 
 
 def event(q,a,action,item):
@@ -160,6 +162,13 @@ def save(items: list[Item], a=Depends(actor), q=Depends(db)):
     for i in items:
         if i.kind=="order" and not i.quantity:
             raise HTTPException(400,"Enter a positive order quantity")
+        if i.kind != "order" and (i.stock_id is not None or i.unit_lkr is not None):
+            raise HTTPException(400, "Only requests can link stock and cost")
+        if i.stock_id is not None and not q(
+            "SELECT id FROM live_record WHERE company=? AND id=? AND kind='inventory'",
+            a["company"], i.stock_id
+        ):
+            raise HTTPException(409, "Choose an existing inventory item")
         if i.id:
             if i.kind=="order":
                 raise HTTPException(409,"Orders are immutable")
@@ -171,17 +180,17 @@ def save(items: list[Item], a=Depends(actor), q=Depends(db)):
                    i.name,i.quantity,i.minimum,i.note,now(),a["company"],i.id,i.version,i.kind)
         else:
             ok = q("""INSERT INTO live_record
-                (company,id,kind,name,quantity,minimum,note,status,author,changed)
-                VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING""",
+                (company,id,kind,name,quantity,minimum,note,status,author,changed,stock_id,unit_lkr)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING""",
                 a["company"],secrets.token_hex(16),i.kind,i.name,i.quantity,i.minimum,i.note,
-                "pending" if i.kind=="order" else "open",a["username"],now())
+                "pending" if i.kind=="order" else "open",a["username"],now(),i.stock_id,i.unit_lkr)
         if not ok:
             raise HTTPException(409,"Duplicate or changed record. Refresh and retry.")
         event(q,a,"Updated" if i.id else "Created",i.name)
 
 
 @router.post("/records/{key}/{action}")
-def change(key: str, action: Literal["approve","reject","resolve","delete"], version: int,
+def change(key: str, action: Literal["approve","reject","resolve","delete","receive"], version: int,
            a=Depends(actor), q=Depends(db)):
     args = a["company"],key,version
     where = " WHERE company=? AND id=? AND version=?"
@@ -190,7 +199,18 @@ def change(key: str, action: Literal["approve","reject","resolve","delete"], ver
         raise HTTPException(409,"Record unavailable or changed")
     r = found[0]
     if action=="delete" and r["kind"]!="order" and a["role"]=="owner":
+        if q("SELECT id FROM live_record WHERE company=? AND stock_id=?", a["company"], key):
+            raise HTTPException(409, "Stock linked to purchase history cannot be deleted")
         ok = q("DELETE FROM live_record"+where,*args)
+    elif action == "receive" and r["kind"] == "order" and r["status"] == "approved":
+        if not r["stock_id"]:
+            raise HTTPException(409, "No stock item linked")
+        ok = q("UPDATE live_record SET status='received',changed=?,version=version+1"+where,
+               now(), *args)
+        if ok and not q("""UPDATE live_record SET quantity=quantity+?,changed=?,version=version+1
+                            WHERE company=? AND id=? AND kind='inventory' AND quantity<=?""",
+                        r["quantity"], now(), a["company"], r["stock_id"], 1000000000-r["quantity"]):
+            raise HTTPException(409, "Check stock item and quantity limit")
     else:
         if action=="resolve" and r["kind"]=="incident" and r["status"]=="open":
             status = "resolved"

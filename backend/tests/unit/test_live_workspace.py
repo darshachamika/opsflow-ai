@@ -16,6 +16,7 @@ class WorkspaceTest(unittest.TestCase):
             migration = Path(__file__).resolve().parents[2]/"migrations/versions/d8ae01c3f921_companies.py"
             with patch.dict("sys.modules", {"alembic": unittest.mock.Mock()}):
                 ddl = runpy.run_path(str(migration))["DDL"]
+                ddl += runpy.run_path(str(migration.with_name("ca6129b45ef0_receipts.py")))["DDL"]
             with sqlite3.connect(path) as conn:
                 for statement in ddl:
                     conn.execute(statement)
@@ -53,7 +54,9 @@ class WorkspaceTest(unittest.TestCase):
             edit=dict(stock,id=key,version=1,quantity=6)
             assert a.post("records",json=[edit]).status_code==200
             assert a.post("records",json=[edit]).status_code==409
-            assert a.post("records",json=[dict(stock,kind="order")]).status_code==200
+            request = dict(stock, kind="order", stock_id=key, unit_lkr=250)
+            assert b.post("records",json=[request]).status_code==409
+            assert a.post("records",json=[request]).status_code==200
             order=next(r for r in a.get("workspace").json()["rows"] if r["kind"]=="order")
             route="records/"+order["id"]+"/approve?version=1"
             assert a.post(route).status_code==403
@@ -64,3 +67,12 @@ class WorkspaceTest(unittest.TestCase):
             assert a.post("login",json=manager).status_code==200
             assert a.post(route).status_code==200
             assert a.post(route).status_code==409
+
+            receipt = "records/"+order["id"]+"/receive?version="
+            assert a.post(receipt+"2").status_code==200
+            assert a.post(receipt+"2").status_code==409
+            assert a.post(receipt+"3").status_code==403
+            records = {r["kind"]:r for r in a.get("workspace").json()["rows"]}
+            assert records["inventory"]["quantity"]==7
+            assert records["order"]["unit_lkr"]==250
+            assert records["order"]["reviewer"]=="buyer"
