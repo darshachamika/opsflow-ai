@@ -51,3 +51,12 @@ dialog{width:min(94%,490px);border:none;border-radius:20px;padding:0;color:inher
 #extra button,#charts button:not(.bars button,.heat button){margin:4px}#extra label{display:block;margin-top:16px;text-transform:capitalize}
 #chart,#feed,#alerts{max-height:380px;overflow:auto}#extra p{overflow-wrap:anywhere}
 @media(max-width:600px){header .brand{flex-basis:100%}#sampleNote{font-size:12px}#intro{font-size:26px}.compact p{margin:8px 0}}
+#rail{scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-top:18px}
+#rail .brand{margin-bottom:18px}
+nav button{padding:8px 12px}
+nav small{margin:12px 10px 5px}
+.dark #sampleNote{background:#a438ff14;color:#debaff;border:1px solid #a438ff3d}
+#sampleNote{font-size:13px}
+#auth #resumeLink{display:block;text-align:center;color:var(--accent);margin-top:16px}
+#pageTitle{margin-bottom:6px}
+@media(max-height:850px){nav button{padding:6px 10px}#rail .brand{margin-bottom:10px}#companyName{margin-bottom:6px;padding:8px}}
