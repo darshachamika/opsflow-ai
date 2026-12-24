@@ -44,3 +44,10 @@ dialog{width:min(94%,490px);border:none;border-radius:20px;padding:0;color:inher
 @media(max-width:880px){#rail{display:none;height:auto;position:static}#desk,.hero,#account,#charts,.split,.cards{grid-template-columns:minmax(0,1fr);gap:15px}.collapsed #rail{display:block}#account aside{display:none}.hero{padding:36px 0;gap:32px}.preview{transform:none}.tools button,header button,.metric{padding:9px}.brand{font-size:19px}header{gap:6px}#global{order:5;flex-basis:100%}.work{padding:14px}.metric{font-size:13px}.line{gap:6px}article{padding:15px}#auth{padding:18px}.grid{gap:8px}#account{min-height:0}}
 @media(prefers-reduced-motion:reduce){#intro{display:none}*{transition:none!important;animation:none!important}}
 @media print{#rail,button,header,.tools,#intro,#guide,select,#message{display:none!important}#desk{display:block}body,article{background:white;color:black}*{print-color-adjust:exact;--soft:#444}}
+.inside header{display:none}.inside .work{position:relative}.inside #theme{display:block}
+#auth:has(#enter:disabled){opacity:.65}#hits button{border:none}
+.loading:after{content:"";position:fixed;inset:0;z-index:10;background:linear-gradient(110deg,transparent 10%,#ac7bff22 45%,transparent 70%) center/200% 100%,var(--bg);opacity:.74;animation:shimmer 1s linear infinite;pointer-events:none}
+@keyframes shimmer{from{background-position:170% 0}to{background-position:-70% 0}}
+#extra button,#charts button:not(.bars button,.heat button){margin:4px}#extra label{display:block;margin-top:16px;text-transform:capitalize}
+#chart,#feed,#alerts{max-height:380px;overflow:auto}#extra p{overflow-wrap:anywhere}
+@media(max-width:600px){header .brand{flex-basis:100%}#sampleNote{font-size:12px}#intro{font-size:26px}.compact p{margin:8px 0}}
