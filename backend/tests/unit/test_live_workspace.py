@@ -37,6 +37,10 @@ class WorkspaceTest(unittest.TestCase):
                 assert c.post("register",json=payload).status_code==200
                 return c
             a,b = client("alpha"),client("beta")
+            csv_data = "name,quantity,minimum,note\nBolt,10,2,Hardware"
+            assert b.post("import",json={"csv":csv_data}).json()=={"count":1}
+            assert b.post("import",json={"csv":csv_data}).status_code==409
+            assert b.get("workspace").json()["rows"][0]["name"]=="Bolt"
             stock = dict(name="Motor",kind="inventory",quantity=1,minimum=5)
             assert a.post("records",json=[stock,stock]).status_code==409
             assert a.get("workspace").json()["rows"]==[]
@@ -44,7 +48,7 @@ class WorkspaceTest(unittest.TestCase):
             state=a.get("workspace").json()
             assert state["alerts"][0]["shortage"]==4
             key=state["rows"][0]["id"]
-            assert b.get("workspace").json()["rows"]==[]
+            assert len(b.get("workspace").json()["rows"])==1
             assert b.post(f"records/{key}/delete?version=1").status_code==409
             edit=dict(stock,id=key,version=1,quantity=6)
             assert a.post("records",json=[edit]).status_code==200

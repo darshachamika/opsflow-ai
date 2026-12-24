@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpsFlow AI · Company operations</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f5;color:#13313b;font:15px/1.55 system-ui}
+header,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#102e37;color:white;padding:18px 5%}header strong{font-size:22px;letter-spacing:-1px}header span{color:#80efd1}header a{margin-left:auto;color:white}main,#message{max-width:1200px;width:92%;margin:auto}main{padding:4vh 0}#message:not(:empty){background:#fff0cf;padding:12px;position:sticky;top:0;z-index:2}
+h1,h2,p{margin:0 0 12px}h1{letter-spacing:-1.4px;font-size:clamp(28px,4vw,46px)}p,small{color:#506975}
+article,form,.metric{background:white;border:1px solid #dbe5e7;border-radius:16px;padding:22px;margin:12px 0;overflow-wrap:anywhere}
+button,input,select,.upload{border:1px solid #cbdadc;border-radius:9px;background:white;color:inherit;padding:10px 14px;font:inherit;max-width:100%}
+button,.upload{cursor:pointer;font-weight:600}button:hover,.upload:hover{border-color:#07846e}
+.primary,[aria-pressed=true]{background:#086e60;color:white;border-color:transparent}
+input,select{display:block;width:100%;margin:5px 0 12px}nav{margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
+.metric{margin:0;text-align:left}.metric b{display:block;font-size:30px}.warn{background:#fff5da}
+#access{max-width:480px;margin:5vh auto}.line b{margin-right:auto}.tag{color:#096d60;background:#def7ee;border-radius:16px;padding:3px 12px}dialog{border:none;border-radius:16px;padding:0;width:min(94%,460px)}dialog form{margin:0}dialog::backdrop{background:#09222daa}#feed{padding:0;list-style:none}li{padding:10px 0;border-bottom:1px solid #e1eaeb}button:disabled{opacity:.6}
+</style></head>
+<body><header><strong>◈ OpsFlow <span>AI</span></strong><a href="/index.html">Legacy demo ↗</a></header>
+<div id="message" role="status"></div>
+<main>
+<section id="access"><small>COMPANY WORKSPACE</small><h1>Supply operations</h1>
+<p>Track stock, resolve disruptions and review purchase requests with your team.</p>
+<form id="auth"><label id="company" hidden>Company<input name="company" maxlength="90"></label>
+<label>Username<input name="username" autocomplete="username" required pattern="[A-Za-z0-9_.@\-]{3,80}"></label>
+<label>Password · 15–256 characters<input type="password" autocomplete="current-password" name="password" minlength="15" maxlength="256" required></label>
+<button class="primary" id="enter">Sign in</button> <button type="button" id="toggle">Create company</button></form></section>
+<section id="desk" hidden><div class="line"><b id="identity"></b><button id="team">Add teammate</button><button id="refresh">Refresh</button><button id="logout">Sign out</button></div>
+<h1>Operations overview</h1><div class="grid" id="metrics"></div>
+<article><div class="line"><b>Stock exceptions</b><button id="brief">Generate brief</button></div><p id="alerts"></p><small>When configured, Gemini receives aggregate counts only.</small><div id="advice"></div></article>
+<nav id="tabs"></nav><div class="line"><b id="heading"></b><button id="add" class="primary"></button><button id="export">Export CSV</button><label class="upload" id="upload">Import CSV<input id="file" type="file" accept=".csv" style="display:none"></label></div>
+<p id="hint"></p><input id="search" type="search" placeholder="Search records" aria-label="Search records"><div id="rows"></div>
+<article><h2>Recent activity</h2><ul id="feed"></ul></article></section></main>
+<dialog id="modal"><form id="editor"><h2 id="title"></h2><div id="fields"></div><p id="problem" role="alert"></p><button class="primary">Save</button> <button type="button" id="cancel">Cancel</button></form></dialog>
+<script src="/live.js"></script></body></html>

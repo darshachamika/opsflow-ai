@@ -26,5 +26,14 @@ if url.hostname.endswith(".neon.tech"):
 
 subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], check=True)
 from app.main import app
+from fastapi.responses import FileResponse
+
+
+@app.get("/", include_in_schema=False)
+def company_home():
+    return FileResponse("/srv/ui/live.html")
+
+
 app.mount("/", StaticFiles(directory="/srv/ui", html=True), name="workspace")
 uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT", "10000")))
+
