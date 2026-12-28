@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img">
-<title>OpsFlow AI</title>
-<defs>
-<radialGradient id="sky" cx=".26" cy=".05" r="1.1"><stop stop-color="#https://opsflow-ai-0yvz.onrender.com/"/><stop offset="1" stop-color="#090f24"/></radialGradient>
-<linearGradient id="rim" x2="1" y2="1"><stop stop-color="white"/><stop offset=".55" stop-color="#https://opsflow-ai-0yvz.onrender.com/"/><stop offset="1" stop-color="white"/></linearGradient>
-</defs>
-<rect x="5" y="5" width="118" height="118" rx="33" fill="url(#sky)" stroke="url(#rim)" stroke-width="2"/>
-<circle cx="64" cy="64" r="49" stroke="white" stroke-opacity=".19" fill="none"/>
-<path transform="translate(14 14)" d="0284c7" stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" fill="none"/>
-<circle cx="99" cy="30" r="3" fill="white"/><circle cx="29" cy="98" r="2" fill="white"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img"><title>OpsFlow AI</title><linearGradient id="a" x2=".65" y2="1"><stop stop-color="#f8e5ff"/><stop offset=".6" stop-color="#a438ff"/><stop offset="1" stop-color="#5116d1"/></linearGradient><g transform="rotate(45 64 64)"><rect x="18" y="18" width="92" height="92" rx="27" fill="url(#a)"/><rect x="41" y="41" width="46" height="46" rx="11" fill="#211435"/></g></svg>
