@@ -1,13 +1,52 @@
+<div align="center">
+
+<img src="docs/readme-mark.svg" width="112" alt="OpsFlow AI icon" />
+
 # OpsFlow AI
 
-A supply-chain disruption triage backend with evidence-based impact analysis,
-recovery proposals, human approval and idempotent mock ERP execution.
+### Can the line keep running?
 
-The fictional Sri Lankan scenario follows a fan-motor shortage at Homagama
-Assembly Plant, with warehouse transfers and supplier purchases as independent
-recovery alternatives.
+OpsFlow AI checks a parts shortage against stock, inbound shipments and production deadlines. A procurement manager reviews the recovery plan before a mock ERP order can be created.
 
-## What it does
+<img alt="Python" src="https://img.shields.io/badge/Python-0284c7?style=for-the-badge&amp;logo=python&amp;logoColor=white" />
+<img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-24334B?style=for-the-badge&amp;logo=fastapi&amp;logoColor=white" />
+<img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-3949AB?style=for-the-badge&amp;logo=postgresql&amp;logoColor=white" />
+<img alt="Gemini" src="https://img.shields.io/badge/Gemini-6D28D9?style=for-the-badge&amp;logo=googlegemini&amp;logoColor=white" />
+
+[Hosted API](https://opsflow-ai-0yvz.onrender.com/) · [Walkthrough](#walkthrough) · [Architecture](#architecture) · [Run locally](#run-locally) · [Report an issue](https://github.com/darshachamika/opsflow-ai/issues)
+
+</div>
+
+---
+
+## Walkthrough
+
+### A shortage at Homagama
+
+A fan motor is running short at a fictional assembly plant. A warehouse transfer and a supplier purchase could each cover the gap. Counting both would make the plan look safer than it is.
+
+1. Check what can arrive before the deadline.
+2. Compare each recovery option against the same shortage.
+3. Recheck the evidence after approval and record the mock order once.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["Stock and arrivals"] --> B["Deadline check"]
+    B["Deadline check"] --> C["Transfer option"]
+    B["Deadline check"] --> D["Purchase option"]
+    C["Transfer option"] --> E["Manager review"]
+    D["Purchase option"] --> E["Manager review"]
+    E["Manager review"] --> F["Revalidate and reserve"]
+    F["Revalidate and reserve"] --> G["Mock ERP"]
+```
+
+The planning service decides quantities and eligibility. Gemini can explain a decision but cannot approve a purchase.
+
+## Run locally
+
+## Planning rules
 
 - Allocates stored stock and eligible inbound shipments across demand deadlines.
 - Blocks assessment when evidence is stale, missing or no longer timely.
